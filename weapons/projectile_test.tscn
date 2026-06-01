@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://2unpcbttm31d" path="res://projectile_test.gd" id="1_erc4o"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6xkd6"]
-radius = 7.0
+radius = 3.0
 
 [node name="ProjectileTest" type="Area2D"]
 top_level = true
@@ -11,10 +11,10 @@ rotation = 7.84332e-05
 script = ExtResource("1_erc4o")
 
 [node name="ColorRect" type="ColorRect" parent="."]
-offset_left = -6.00047
-offset_top = -5.99953
-offset_right = 5.99953
-offset_bottom = 6.00047
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
 color = Color(0.945428, 0.721911, 0, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]

@@ -11,6 +11,7 @@ class_name BaseProjectile
 @export var can_pierce: bool
 
 @export var character_damage: int = 0
+@export var is_enemy_projectile: bool = false 
 @export var obstacle_damage: int = 0
 @export var pierces: int = 0
 @export var bounces: int = 0
@@ -19,25 +20,35 @@ class_name BaseProjectile
 @export var SPEED: int = 0
 @export var RANGE: int = 0
 
+# Функція, яка відповідає ЗА РУХ (виконується кожен кадр)
 func _physics_process(delta):
 	var direction = Vector2.RIGHT.rotated(rotation)
 	
-	position += direction * SPEED * delta
+	# Рухаємо кулю
+	global_position += direction * SPEED * delta
 	travelled_distance += SPEED * delta
 	
+	# Якщо пролетіла занадто далеко - знищуємо
 	if travelled_distance > RANGE:
 		destroy()
 
+# Функція, яка відповідає ТІЛЬКИ ЗА ЗІТКНЕННЯ (виконується при ударі)
 func _on_body_entered(body: Node2D):
-	if body is GameObject:
-		if is_grounded and not body.passable_for_grounded:
-			body.collide_grounded(self)
-		if not is_grounded and not body.passable_for_aerial:
-			body.collide_aerial(self)
-	elif body is CharacterBody2D:
-		if (can_collide_allied and body is Player) or (can_collide_hostile and body is Enemy):
+	# 1. Врізалися у стіну (TileMapLayer)
+	if body is TileMapLayer:
+		obstacle_collision_reaction()
+		return
+	
+	# 2. Якщо врізалися в персонажа (Гравця або Ворога)
+	if body is CharacterBody2D and body.has_method("projectile_collision_reaction"):
+	
+		# Якщо це ворожа куля і вона влучила в гравця
+		if body is Player and can_collide_allied:
 			body.projectile_collision_reaction(self)
-	pass
+	   
+		# Якщо це твоя куля і вона влучила у ворога (перевіряємо по групі "enemy")
+		elif body.is_in_group("enemy") and can_collide_hostile:
+			body.projectile_collision_reaction(self)
 
 func obstacle_collision_reaction():
 	if can_bounce and (bounces > 0):
@@ -53,10 +64,10 @@ func character_collision_reaction():
 	else:
 		destroy()
 
-func pierce(): #заповнити функцію, може
+func pierce(): 
 	pass
 
-func bounce(): #заповнити функцію, може
+func bounce(): 
 	pass
 
 func destroy():

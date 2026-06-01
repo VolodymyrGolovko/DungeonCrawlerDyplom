@@ -1,0 +1,253 @@
+[gd_scene load_steps=8 format=3 uid="uid://cefrcka4lf5sk"]
+
+[ext_resource type="Script" uid="uid://ces4omk2unr3y" path="res://hud.gd" id="1_37p78"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64ctp"]
+bg_color = Color(0.95185, 0, 0.128547, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8sq4i"]
+font_size = 56
+
+[sub_resource type="LabelSettings" id="LabelSettings_640wx"]
+font_size = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37p78"]
+bg_color = Color(0.156404, 0.622028, 0.982681, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_37p78"]
+font_size = 54
+
+[sub_resource type="LabelSettings" id="LabelSettings_64ctp"]
+font_size = 54
+font_color = Color(0, 0, 0, 1)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_37p78")
+
+[node name="MainControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HealthBar" type="ProgressBar" parent="MainControl"]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 60.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_64ctp")
+max_value = 500.0
+value = 500.0
+
+[node name="AmmoLabel" type="Label" parent="MainControl"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -171.0
+offset_top = -97.0
+offset_right = -21.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "30/30"
+label_settings = SubResource("LabelSettings_8sq4i")
+
+[node name="DashMeter" type="ProgressBar" parent="MainControl"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -136.0
+offset_top = -175.0
+offset_right = -56.0
+offset_bottom = -95.0
+grow_horizontal = 0
+grow_vertical = 0
+fill_mode = 3
+show_percentage = false
+
+[node name="Label" type="Label" parent="MainControl/DashMeter"]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 80.0
+text = "Space"
+label_settings = SubResource("LabelSettings_640wx")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseButton" type="Button" parent="MainControl"]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -102.0
+offset_top = 20.0
+offset_right = -22.0
+offset_bottom = 100.0
+grow_horizontal = 0
+focus_mode = 0
+action_mode = 0
+text = "Pause"
+
+[node name="UpgradesContainer" type="HBoxContainer" parent="MainControl"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -288.0
+offset_top = -101.0
+offset_right = 286.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="LevelUpOverlay" type="ColorRect" parent="MainControl"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72549)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainControl/LevelUpOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="Card1" type="Button" parent="MainControl/LevelUpOverlay/HBoxContainer"]
+process_mode = 3
+layout_mode = 2
+
+[node name="Card2" type="Button" parent="MainControl/LevelUpOverlay/HBoxContainer"]
+process_mode = 3
+layout_mode = 2
+
+[node name="Card3" type="Button" parent="MainControl/LevelUpOverlay/HBoxContainer"]
+process_mode = 3
+layout_mode = 2
+
+[node name="XPBar" type="ProgressBar" parent="MainControl"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -111.0
+offset_top = 20.0
+offset_right = 113.0
+offset_bottom = 47.0
+grow_horizontal = 2
+theme_override_styles/fill = SubResource("StyleBoxFlat_37p78")
+
+[node name="PauseOverlay" type="ColorRect" parent="MainControl"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.588235)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainControl/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -275.0
+offset_top = -151.0
+offset_right = 275.0
+offset_bottom = 151.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MainControl/PauseOverlay/VBoxContainer"]
+layout_mode = 2
+text = "Гру призупинено"
+label_settings = SubResource("LabelSettings_37p78")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="MainControl/PauseOverlay/VBoxContainer"]
+process_mode = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Продовжити"
+
+[node name="QuitButton" type="Button" parent="MainControl/PauseOverlay/VBoxContainer"]
+process_mode = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Вийти"
+
+[node name="GameOverOverlay" type="ColorRect" parent="MainControl"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -399.0
+offset_top = -138.0
+offset_right = 399.0
+offset_bottom = 138.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.47, 0.770333, 1, 0.705882)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainControl/GameOverOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -394.0
+offset_top = -74.0
+offset_right = 394.0
+offset_bottom = 74.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverTitle" type="Label" parent="MainControl/GameOverOverlay/VBoxContainer"]
+layout_mode = 2
+text = "Гру закінчено!"
+label_settings = SubResource("LabelSettings_64ctp")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="MainControl/GameOverOverlay/VBoxContainer"]
+process_mode = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Зіграти знову"
+
+[node name="GameOverQuitButton" type="Button" parent="MainControl/GameOverOverlay/VBoxContainer"]
+process_mode = 3
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Вийти"
+
+[connection signal="pressed" from="MainControl/PauseButton" to="." method="_on_pause_button_pressed"]

@@ -1,0 +1,12 @@
+res://game.tscn
+res://characters/player.tscn
+res://weapons/rifle.tscn
+res://characters/boss.tscn
+res://hud.tscn
+res://main_menu.tscn
+res://projectiles/boss_attack_1.tscn
+res://projectiles/boss_attack_2.tscn
+res://projectiles/boss_attack_3.tscn
+res://characters/Enemy1.tscn
+res://characters/Enemy2.tscn
+res://main_menu.gd

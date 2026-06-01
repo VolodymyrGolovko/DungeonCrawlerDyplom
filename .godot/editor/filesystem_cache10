@@ -1,0 +1,113 @@
+ea4bc82a6ad023ab7ee23ee620429895
+::res://::1780337202
+game.gd::GDScript/GDScript::21481622207547200::1779655157::0::1::::<>Node2D<><>0<>0<><>::
+game.tscn::PackedScene::2182217549909334088::1780300808::0::1::::<><><>0<>0<><>::uid://kn2f37ai1xk::::res://game.gd<>uid://2j2smklkv30q::::res://characters/Enemy1.tscn<>uid://ud7n6dqk50dw::::res://art/Farm Game Dungeon Cellar Tileset/Tilesets/Sprite_shit_V1.png<>uid://bb0tvnuel3glw::::res://characters/player.tscn<>uid://dh3gp4nlv3bfq::::res://characters/Enemy2.tscn<>uid://cefrcka4lf5sk::::res://hud.tscn<>uid://vmc58xhje8ib::::res://characters/boss.tscn
+GameManager.gd::GDScript/GDScript::6632508303019945739::1780255411::0::1::::<>Node<><>0<>0<><>::
+hud.gd::GDScript/GDScript::5092541982398564252::1779472296::0::1::::<>CanvasLayer<><>0<>0<><>::
+hud.tscn::PackedScene::5064954917739530462::1780300809::0::1::::<><><>0<>0<><>::uid://ces4omk2unr3y::::res://hud.gd
+icon.svg::CompressedTexture2D/CompressedTexture2D::2894008830338357619::1778575930::1778575930::1::::<><><>0<>0<>475ef60481c48e886cb27129602fdd94<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+main_menu.gd::GDScript/GDScript::8388072161318755286::1780255411::0::1::::<>Control<><>0<>0<><>::
+main_menu.tscn::PackedScene::9144246374808675555::1780300809::0::1::::<><><>0<>0<><>::uid://drrik8mtp482e::::res://main_menu.gd
+portal.gd::GDScript/GDScript::5801734354225712769::1779217495::0::1::::<>Area2D<><>0<>0<><>::
+projectile_test.gd::GDScript/GDScript::1937202548603280407::1779457042::0::1::::projectile_test<>BaseProjectile<><>0<>0<><>::
+::res://art/::1772988729
+::res://art/Farm Game Dungeon Cellar Tileset/::1772988729
+::res://art/Farm Game Dungeon Cellar Tileset/Characters/::1772988729
+::res://art/Farm Game Dungeon Cellar Tileset/Characters/Knight_10/::1778575932
+Knight_10.png::CompressedTexture2D/CompressedTexture2D::1324254024935023813::1778575931::1778575931::1::::<><><>0<>0<>390289a154a0ef32af01f0148121deac<>res://.godot/imported/Knight_10.png-b54ce80f2fe82ab38a1ec15b206fe61d.ctex::
+Knight_10_Axe_Down.png::CompressedTexture2D/CompressedTexture2D::202896571778236768::1778575931::1778575931::1::::<><><>0<>0<>7ed5960495e3aa49ad8a14bd81864229<>res://.godot/imported/Knight_10_Axe_Down.png-6bee8d7550662c2642997ffa731a543a.ctex::
+Knight_10_Axe_Left.png::CompressedTexture2D/CompressedTexture2D::600364119658067537::1778575931::1778575931::1::::<><><>0<>0<>8a568e7fc7bec91592e91dba0fb9bf25<>res://.godot/imported/Knight_10_Axe_Left.png-8fdd504702d3ecf5baeb548af28b76ad.ctex::
+Knight_10_Axe_Right.png::CompressedTexture2D/CompressedTexture2D::8814918064346403278::1778575931::1778575931::1::::<><><>0<>0<>c9c1e2fc737b43de7ca716817d0692ee<>res://.godot/imported/Knight_10_Axe_Right.png-d002efed972668e21ab1e79aedcf69bc.ctex::
+Knight_10_Axe_Up.png::CompressedTexture2D/CompressedTexture2D::2576481622633419421::1778575931::1778575931::1::::<><><>0<>0<>554d5b44dc63892a3927f2c2d1330eb9<>res://.godot/imported/Knight_10_Axe_Up.png-28afcfdd7d12c26bd0431e4c929ab81c.ctex::
+Knight_10_Dead.png::CompressedTexture2D/CompressedTexture2D::1999948839349037132::1778575931::1778575931::1::::<><><>0<>0<>1887409a01bb5e9417ad1da6b2da1879<>res://.godot/imported/Knight_10_Dead.png-91cf51d416919054c186e0d068ed9eac.ctex::
+Knight_10_Hoe_Down.png::CompressedTexture2D/CompressedTexture2D::2300217450303158661::1778575931::1778575932::1::::<><><>0<>0<>93bcb5ce0f5a9ca4e6375f97271f83f9<>res://.godot/imported/Knight_10_Hoe_Down.png-1c8387e06d957c2338f58478c277ee94.ctex::
+Knight_10_Hoe_Left.png::CompressedTexture2D/CompressedTexture2D::226608971915733893::1778575932::1778575932::1::::<><><>0<>0<>ee4bd5494e5c1c88f73ff1a4d5a9762e<>res://.godot/imported/Knight_10_Hoe_Left.png-1f080a5729e487d57a447c68cb9a9fd9.ctex::
+Knight_10_Hoe_Right.png::CompressedTexture2D/CompressedTexture2D::5322771336326351914::1778575932::1778575932::1::::<><><>0<>0<>5b62f249295c6e8b71978e521bc23893<>res://.godot/imported/Knight_10_Hoe_Right.png-a7879968ee09796ecce625af3b94b994.ctex::
+Knight_10_Hoe_Up.png::CompressedTexture2D/CompressedTexture2D::4210319377549386871::1778575932::1778575932::1::::<><><>0<>0<>ec1b34a140359b11556c61b4be4abd05<>res://.godot/imported/Knight_10_Hoe_Up.png-ee3dd3042cb544b42928a815a88dfacf.ctex::
+Knight_10_Pickaxe_Down.png::CompressedTexture2D/CompressedTexture2D::5933161752020691967::1778575932::1778575932::1::::<><><>0<>0<>123fd29080e9b0834a3b976136a0f250<>res://.godot/imported/Knight_10_Pickaxe_Down.png-67a7e972966b4a0d8c76afbc3b5d0d31.ctex::
+Knight_10_Pickaxe_Left.png::CompressedTexture2D/CompressedTexture2D::818876702738621004::1778575932::1778575932::1::::<><><>0<>0<>ad1dff6206650b529b312fae30f4b4fd<>res://.godot/imported/Knight_10_Pickaxe_Left.png-b918b6b22edfe206fb181d2b430329a5.ctex::
+Knight_10_Pickaxe_Right.png::CompressedTexture2D/CompressedTexture2D::5181204246446658448::1778575932::1778575932::1::::<><><>0<>0<>667e56f88677978196a0ba79bbeec4ae<>res://.godot/imported/Knight_10_Pickaxe_Right.png-c70007d11495f1a0732123bf80c2ea14.ctex::
+Knight_10_Pickaxe_Up.png::CompressedTexture2D/CompressedTexture2D::8194358233765367698::1778575932::1778575932::1::::<><><>0<>0<>de0354c364d4a822822b6d6b6f77a2c5<>res://.godot/imported/Knight_10_Pickaxe_Up.png-7af36df0c40f46c6c0031b29198ef2e7.ctex::
+Knight_10_Sword_Down.png::CompressedTexture2D/CompressedTexture2D::4491793512791683192::1778575932::1778575932::1::::<><><>0<>0<>d5a7b82335262799a145b18f495c48de<>res://.godot/imported/Knight_10_Sword_Down.png-aad80c48a97487233bbd232f52c770c3.ctex::
+Knight_10_Sword_Left.png::CompressedTexture2D/CompressedTexture2D::3684989524990400944::1778575932::1778575932::1::::<><><>0<>0<>c0c2718d6dcc7e27a0b2c7c42861f903<>res://.godot/imported/Knight_10_Sword_Left.png-60cc3816c5c87df7869197b7ab0d2790.ctex::
+Knight_10_Sword_Right.png::CompressedTexture2D/CompressedTexture2D::4166465173733848478::1778575932::1778575932::1::::<><><>0<>0<>58b737b4555f697e2f6bad586197d1e9<>res://.godot/imported/Knight_10_Sword_Right.png-9a1d0a3d8f25aca4806bcfa981673ac1.ctex::
+Knight_10_Sword_Up.png::CompressedTexture2D/CompressedTexture2D::3139361612163657576::1778575932::1778575932::1::::<><><>0<>0<>6b0d3be686db84d1a1b92e16869bc81a<>res://.godot/imported/Knight_10_Sword_Up.png-9d7dfb7becd646d56166957a4917c53e.ctex::
+Knight_10_Walk_Down.png::CompressedTexture2D/CompressedTexture2D::5904929040559948179::1778575932::1778575932::1::::<><><>0<>0<>6669c1a639b50b562d27a4d35cdd70f8<>res://.godot/imported/Knight_10_Walk_Down.png-8585a937aaaaf4d091d9c68df38e96d6.ctex::
+Knight_10_Walk_Left.png::CompressedTexture2D/CompressedTexture2D::2374540851236475194::1778575932::1778575932::1::::<><><>0<>0<>bcde34634d0f9757fe87f6811c401ed1<>res://.godot/imported/Knight_10_Walk_Left.png-ad45a38d00fd9a1bb3f8661097c6cf1a.ctex::
+Knight_10_Walk_Right.png::CompressedTexture2D/CompressedTexture2D::2165050534853242215::1778575932::1778575932::1::::<><><>0<>0<>ce29de6a07e90e84142e433f10a78d08<>res://.godot/imported/Knight_10_Walk_Right.png-24c314c2bc0661b1bbb7e1c3f5a11290.ctex::
+Knight_10_Walk_Up.png::CompressedTexture2D/CompressedTexture2D::999548779577291687::1778575932::1778575932::1::::<><><>0<>0<>7b14bcb87a5a55e6175a32e4ce4eca44<>res://.godot/imported/Knight_10_Walk_Up.png-497bd169b030d644c9c5ea659d1648b8.ctex::
+Knight_10_Watercan_Down.png::CompressedTexture2D/CompressedTexture2D::9034038420308313733::1778575932::1778575932::1::::<><><>0<>0<>d53e5daa5adfcbb599de5263177ca3a7<>res://.godot/imported/Knight_10_Watercan_Down.png-78bd73b5b5763b0522049a84b348c1a8.ctex::
+Knight_10_Watercan_Left.png::CompressedTexture2D/CompressedTexture2D::5556025141429969652::1778575932::1778575932::1::::<><><>0<>0<>a8414702853c09ee84eda6dd146abf3f<>res://.godot/imported/Knight_10_Watercan_Left.png-eec2fc4ea19c0820ea798afe4f542fe6.ctex::
+Knight_10_Watercan_Right.png::CompressedTexture2D/CompressedTexture2D::323380924845327467::1778575932::1778575932::1::::<><><>0<>0<>38b859645fc7252d4ac1ff798132e3de<>res://.godot/imported/Knight_10_Watercan_Right.png-d9dfe85417c24775149d74a2ac5406c7.ctex::
+Knight_10_Watercan_Up.png::CompressedTexture2D/CompressedTexture2D::866349099975080322::1778575932::1778575932::1::::<><><>0<>0<>f3f863c357416570680ec7ecd5fcca53<>res://.godot/imported/Knight_10_Watercan_Up.png-8c1d530dc111ccd563c24009a7408794.ctex::
+::res://art/Farm Game Dungeon Cellar Tileset/RPG Maker/::1772988729
+::res://art/Farm Game Dungeon Cellar Tileset/RPG Maker/RPG Maker MV/::1772988729
+::res://art/Farm Game Dungeon Cellar Tileset/RPG Maker/RPG Maker MV/tilesets/::1778575932
+FG_Cellar_A5.png::CompressedTexture2D/CompressedTexture2D::1593494218984231884::1778575932::1778575932::1::::<><><>0<>0<>469ce41e40e6ecee007c9664b69f7315<>res://.godot/imported/FG_Cellar_A5.png-4142c8c2a5012030cb2e91520cd88db4.ctex::
+FG_Cellar_B.png::CompressedTexture2D/CompressedTexture2D::173231438416608232::1778575932::1778575932::1::::<><><>0<>0<>32d7d4e4c1002d0537ac469d3c8f6441<>res://.godot/imported/FG_Cellar_B.png-7105c38294d1abe685cf1ebd76c03ae5.ctex::
+FG_Cellar_C.png::CompressedTexture2D/CompressedTexture2D::134332623124030285::1778575932::1778575932::1::::<><><>0<>0<>5467508bb1f1d2dc89a4df308141b1a4<>res://.godot/imported/FG_Cellar_C.png-55905953b9544e5760c3a7fd641ed5e6.ctex::
+FG_Cellar_D.png::CompressedTexture2D/CompressedTexture2D::4648654021738500965::1778575932::1778575932::1::::<><><>0<>0<>f8e3000aa753654f92b7cca33e5b88d4<>res://.godot/imported/FG_Cellar_D.png-a05f65ab90a34b47f75a114464bcc69f.ctex::
+FG_Cellar_E.png::CompressedTexture2D/CompressedTexture2D::560116298150970167::1778575932::1778575932::1::::<><><>0<>0<>2ce8546a93978aab5fc16c744af29f0e<>res://.godot/imported/FG_Cellar_E.png-bd211b0b5a982522d80afd8a03cd720f.ctex::
+::res://art/Farm Game Dungeon Cellar Tileset/RPG Maker/RPG Maker MZ (16x16)/::1772988729
+::res://art/Farm Game Dungeon Cellar Tileset/RPG Maker/RPG Maker MZ (16x16)/tilesets/::1778575932
+FG_Cellar_A5.png::CompressedTexture2D/CompressedTexture2D::1062501965131268418::1778575932::1778575932::1::::<><><>0<>0<>66ab78fac1a8c82ebe9e0db082f5c5be<>res://.godot/imported/FG_Cellar_A5.png-9a1cf82f3f96958d893aa3716eb13609.ctex::
+FG_Cellar_B.png::CompressedTexture2D/CompressedTexture2D::4822504673404573640::1778575932::1778575932::1::::<><><>0<>0<>7d962413a2309f7034addbbaa3793ef9<>res://.godot/imported/FG_Cellar_B.png-ceecdc94d4771a49af8d9cd8574cc1c6.ctex::
+FG_Cellar_C.png::CompressedTexture2D/CompressedTexture2D::2594074900211244124::1778575932::1778575932::1::::<><><>0<>0<>9462a7e8a506c86e7ca141c18a0ae40c<>res://.godot/imported/FG_Cellar_C.png-0edd21190fbf89675d3a06889042415f.ctex::
+FG_Cellar_D.png::CompressedTexture2D/CompressedTexture2D::2000019004658333412::1778575932::1778575932::1::::<><><>0<>0<>6763a4de5d80df675e07301481a61e01<>res://.godot/imported/FG_Cellar_D.png-73fc916c524de91e75bbbdd29fd388b2.ctex::
+FG_Cellar_E.png::CompressedTexture2D/CompressedTexture2D::3912994963708644931::1778575932::1778575932::1::::<><><>0<>0<>ff3e70118858c138d9fffe8b86cea0a5<>res://.godot/imported/FG_Cellar_E.png-5b74507381cff5d63b4b582279a27d29.ctex::
+::res://art/Farm Game Dungeon Cellar Tileset/RPG Maker/RPG Maker MZ (32x32)/::1772988729
+::res://art/Farm Game Dungeon Cellar Tileset/RPG Maker/RPG Maker MZ (32x32)/tilesets/::1778575932
+FG_Cellar_A5.png::CompressedTexture2D/CompressedTexture2D::8165496377597310106::1778575932::1778575932::1::::<><><>0<>0<>c38e819c92eed9bf79e8e92d4dce2e56<>res://.godot/imported/FG_Cellar_A5.png-e6f7351226d54a82df147d21c13caee8.ctex::
+FG_Cellar_B.png::CompressedTexture2D/CompressedTexture2D::1191442167254476787::1778575932::1778575932::1::::<><><>0<>0<>ae4bdff5752fc04726057c4f077ca8d5<>res://.godot/imported/FG_Cellar_B.png-5e0f799e7290d16274cfd638a01cf3ec.ctex::
+FG_Cellar_C.png::CompressedTexture2D/CompressedTexture2D::4903059071826783987::1778575932::1778575932::1::::<><><>0<>0<>6057269c37425ce1e96b00b3845b3643<>res://.godot/imported/FG_Cellar_C.png-b599a01d48a0aa47a6596615eb3f900f.ctex::
+FG_Cellar_D.png::CompressedTexture2D/CompressedTexture2D::4488975883663835432::1778575932::1778575932::1::::<><><>0<>0<>fe87a33caaf2ed6c740dfa2248748ab9<>res://.godot/imported/FG_Cellar_D.png-f85dd64cf3129ade5053548ef82e1d53.ctex::
+FG_Cellar_E.png::CompressedTexture2D/CompressedTexture2D::3735423282472342493::1778575932::1778575932::1::::<><><>0<>0<>94df7b3a286fa3bc925f45fd91182bfc<>res://.godot/imported/FG_Cellar_E.png-8c33141cadb5e1549a8ce305e9fb15c5.ctex::
+::res://art/Farm Game Dungeon Cellar Tileset/RPG Maker/RPG Maker MZ (48x48)/::1772988729
+::res://art/Farm Game Dungeon Cellar Tileset/RPG Maker/RPG Maker MZ (48x48)/tilesets/::1778575932
+FG_Cellar_A5.png::CompressedTexture2D/CompressedTexture2D::8423020563978917042::1778575932::1778575932::1::::<><><>0<>0<>45fcafd5779c563932e2bfe28e82adb6<>res://.godot/imported/FG_Cellar_A5.png-a6d60edbe386d088499c940e58581b9b.ctex::
+FG_Cellar_B.png::CompressedTexture2D/CompressedTexture2D::4027642639704046727::1778575932::1778575932::1::::<><><>0<>0<>70659a2fb584b78e89f1b9018ff55b68<>res://.godot/imported/FG_Cellar_B.png-8a66f50cc720a601536d4a340351d8d1.ctex::
+FG_Cellar_C.png::CompressedTexture2D/CompressedTexture2D::600812556318586187::1778575932::1778575932::1::::<><><>0<>0<>71cadf3dd250b44056b810d7492a4fe2<>res://.godot/imported/FG_Cellar_C.png-82d549eec31a511ba2088036224bf459.ctex::
+FG_Cellar_D.png::CompressedTexture2D/CompressedTexture2D::8965834356981963911::1778575932::1778575932::1::::<><><>0<>0<>b17ab828d13a49cbc5202cdb9569d921<>res://.godot/imported/FG_Cellar_D.png-341ccc5ae6d2b9e7e17be304b6f97a34.ctex::
+FG_Cellar_E.png::CompressedTexture2D/CompressedTexture2D::9004942748425243354::1778575932::1778575932::1::::<><><>0<>0<>2a2b93ed08c7e1a6a13c109993c17b8d<>res://.godot/imported/FG_Cellar_E.png-b9d361b34df53d93b9fa15b858ff756c.ctex::
+::res://art/Farm Game Dungeon Cellar Tileset/RPG Maker/RPG Maker VX Ace/::1772988729
+::res://art/Farm Game Dungeon Cellar Tileset/RPG Maker/RPG Maker VX Ace/tilesets/::1778575932
+FG_Cellar_A5.png::CompressedTexture2D/CompressedTexture2D::1653380977931062844::1778575932::1778575932::1::::<><><>0<>0<>85e4663b457b78fbe6160be11ad161e0<>res://.godot/imported/FG_Cellar_A5.png-31350e47bd4b72bde51d002d4b6973a7.ctex::
+FG_Cellar_B.png::CompressedTexture2D/CompressedTexture2D::4875816995473034259::1778575932::1778575932::1::::<><><>0<>0<>6c8b3f521f8c9506f196a6a30e0f289b<>res://.godot/imported/FG_Cellar_B.png-989d2380a91ff57598af4009d05b841b.ctex::
+FG_Cellar_C.png::CompressedTexture2D/CompressedTexture2D::1769252031665778647::1778575932::1778575932::1::::<><><>0<>0<>480dccef84526b5f6fd9b7fb0633a727<>res://.godot/imported/FG_Cellar_C.png-3e443afa4e53cac07fc235b8f9d5ada3.ctex::
+FG_Cellar_D.png::CompressedTexture2D/CompressedTexture2D::1377485726385123822::1778575932::1778575932::1::::<><><>0<>0<>e33826a6956d973cd991b20c30eec828<>res://.godot/imported/FG_Cellar_D.png-aee06b7755cefd601052ff2c58fb143c.ctex::
+FG_Cellar_E.png::CompressedTexture2D/CompressedTexture2D::1124991918518799583::1778575932::1778575932::1::::<><><>0<>0<>28db9031edcaeec35a465a0e85a91c1e<>res://.godot/imported/FG_Cellar_E.png-9dac77453ac1f607a3a49daaec831720.ctex::
+::res://art/Farm Game Dungeon Cellar Tileset/Tilesets/::1778575932
+FG_Cellar.png::CompressedTexture2D/CompressedTexture2D::8461366520242473446::1778575932::1778575932::1::::<><><>0<>0<>e96f7246475804f34a1c99ca1aea3ae9<>res://.godot/imported/FG_Cellar.png-61e6357251bcf2ace27ad90c3ca543dc.ctex::
+FG_Cellar_Doors.png::CompressedTexture2D/CompressedTexture2D::2578959839354952332::1778575932::1778575932::1::::<><><>0<>0<>2fea8f0a7b01a0620d1d566634c037c0<>res://.godot/imported/FG_Cellar_Doors.png-0bca0448b2c0c5892ce36230804ab50b.ctex::
+floor_and_wall.png::CompressedTexture2D/CompressedTexture2D::2679240388089145902::1778575932::1778575932::1::::<><><>0<>0<>0c3eee8fb3702d66c19fdda7772761e7<>res://.godot/imported/floor_and_wall.png-2afae61cee4ede2bef0783f372be2173.ctex::
+Sprite_shit.png::CompressedTexture2D/CompressedTexture2D::6896946395707501573::1778575932::1778575932::1::::<><><>0<>0<>2d4d629abe06c9df2f08331d7ee5dfd5<>res://.godot/imported/Sprite_shit.png-e96529076cbb8d69e459177a9b7bf0f5.ctex::
+Sprite_shit_V1.png::CompressedTexture2D/CompressedTexture2D::1411937798711923504::1778575932::1778575932::1::::<><><>0<>0<>c0dd7a84a9d10590eab51350f3a1102a<>res://.godot/imported/Sprite_shit_V1.png-f1ce26f619dd86f794f16cbc3595e745.ctex::
+::res://characters/::1780300809
+boss.gd::GDScript/GDScript::5663535246646400153::1779408334::0::1::::<>CharacterBody2D<><>0<>0<><>::
+boss.tscn::PackedScene::1498915026381404133::1780300809::0::1::::<><><>0<>0<><>::uid://cmxpulmek6kcv::::res://characters/boss.gd<>uid://c3k0swerwyhhf::::res://projectiles/boss_attack_1.tscn<>uid://3a00ecshhier::::res://projectiles/boss_attack_2.tscn<>uid://l546sgg4fqvk::::res://projectiles/boss_attack_3.tscn<>uid://2j2smklkv30q::::res://characters/Enemy1.tscn
+Enemy1.tscn::PackedScene::1915350327350652538::1780300809::0::1::::<><><>0<>0<><>::uid://5arqce1mrbtg::::res://characters/enemy_1.gd<>uid://dql7x3t0kdyus::::res://projectiles/Enemy1Projectile.tscn<>uid://vsdqh4ug111f::::res://characters/portal.tscn
+Enemy2.tscn::PackedScene::7708779166312941966::1780300809::0::1::::<><><>0<>0<><>::uid://dg8qj03ct4thb::::res://characters/enemy_2.gd<>uid://dql7x3t0kdyus::::res://projectiles/Enemy1Projectile.tscn<>uid://vsdqh4ug111f::::res://characters/portal.tscn
+enemy_1.gd::GDScript/GDScript::2106726183144424728::1779456404::0::1::::<>CharacterBody2D<><>0<>0<><>::
+enemy_2.gd::GDScript/GDScript::7649508479276578067::1779456404::0::1::::<>CharacterBody2D<><>0<>0<><>::
+player.gd::GDScript/GDScript::5575782158016649297::1779460257::0::1::::Player<>CharacterBody2D<><>0<>0<><>::
+player.tscn::PackedScene::2509410809614382900::1780300808::0::1::::<><><>0<>0<><>::uid://clo7k2bo2gggn::::res://characters/player.gd<>uid://m0w5g3sw28wi::::res://weapons/rifle.tscn
+portal.tscn::PackedScene/PackedScene::1511335653033092177::1779408417::0::1::::<><><>0<>0<><>::uid://cownynbwhtux2::::res://portal.gd
+rifle.gd::GDScript/GDScript::8700237158315839655::1778575932::0::1::::<>Area2D<><>0<>0<><>::
+::res://music and sounds/::1779648521
+Новий Точковий рисунок.bmp::CompressedTexture2D/CompressedTexture2D::4214756637835612::1779648519::1779648521::0::::<><><>0<>0<>980f20f0ddaa7be71cd23f6a85535ac9<>::
+::res://projectiles/::1780300809
+BaseProjectile.gd::GDScript/GDScript::4956050284556146799::1778575932::0::1::::BaseProjectile<>Area2D<><>0<>0<><>::
+boss_attack_1.gd::GDScript/GDScript::5645299655227217670::1779405891::0::1::::BossAttack1<>BaseProjectile<><>0<>0<><>::
+boss_attack_1.tscn::PackedScene::6760323998396830415::1780300809::0::1::::<><><>0<>0<><>::uid://cmovi4f8u5dsg::::res://projectiles/boss_attack_1.gd
+boss_attack_2.gd::GDScript/GDScript::4614378846761135497::1779405972::0::1::::BossAttack2<>BaseProjectile<><>0<>0<><>::
+boss_attack_2.tscn::PackedScene::1966850405542176673::1780300809::0::1::::<><><>0<>0<><>::uid://b60ie7eiwmhbl::::res://projectiles/boss_attack_2.gd
+boss_attack_3.gd::GDScript/GDScript::6812204203715201293::1779648609::0::1::::BossAttack3<>BaseProjectile<><>0<>0<><>::
+boss_attack_3.tscn::PackedScene::835825720042139852::1780300809::0::1::::<><><>0<>0<><>::uid://c4b5ajg33kwxx::::res://projectiles/boss_attack_3.gd
+Enemy1Projectile.tscn::PackedScene/PackedScene::8306977222765301554::1779408417::0::1::::<><><>0<>0<><>::uid://cbkfbm6tmcu1p::::res://projectiles/enemy_1_projectile.gd
+enemy_1_projectile.gd::GDScript/GDScript::4863980038371119811::1779454603::0::1::::Enemy1Projectile<>BaseProjectile<><>0<>0<><>::
+::res://weapons/::1780300808
+projectile_test.tscn::PackedScene/PackedScene::2645169602771127481::1779408416::0::1::::<><><>0<>0<><>::uid://2unpcbttm31d::::res://projectile_test.gd
+rifle.gd::GDScript/GDScript::5133475119083887942::1779540308::0::1::::<>Area2D<><>0<>0<><>::
+rifle.png::CompressedTexture2D/CompressedTexture2D::5365483376644675670::1778575932::1778575932::1::::<><><>0<>0<>a6c212b50cdaea3ced7b51f7f51657da<>res://.godot/imported/rifle.png-d563ac58ac6428d97e35f23ab288dbf7.ctex::
+rifle.tscn::PackedScene::895265274408853744::1780300808::0::1::::<><><>0<>0<><>::uid://cfext5q0peaig::::res://weapons/rifle.gd<>uid://cipcyy1by6udi::::res://weapons/rifle.png
+weapon1.png::CompressedTexture2D/CompressedTexture2D::4067237525394788034::1778575932::1778575932::1::::<><><>0<>0<>e5aee3c2b327e38d137545669f3d8159<>res://.godot/imported/weapon1.png-f27173c81960db66e9d72ee51c3d94a2.ctex::

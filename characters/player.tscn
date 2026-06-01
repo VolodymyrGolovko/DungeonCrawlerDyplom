@@ -3,26 +3,20 @@
 [ext_resource type="Script" uid="uid://clo7k2bo2gggn" path="res://characters/player.gd" id="1_dnjla"]
 [ext_resource type="PackedScene" uid="uid://m0w5g3sw28wi" path="res://weapons/rifle.tscn" id="2_3eadt"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6p3mc"]
-size = Vector2(40, 40)
+[sub_resource type="CircleShape2D" id="CircleShape2D_3eadt"]
+radius = 8.0
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_dnjla")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-color = Color(0.0667407, 0.585153, 0, 1)
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-shape = SubResource("RectangleShape2D_6p3mc")
+shape = SubResource("CircleShape2D_3eadt")
 
 [node name="CursorTarget" type="Marker2D" parent="."]
 position = Vector2(0, 1)
 
 [node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(4, 4)
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 
@@ -35,18 +29,17 @@ offset_bottom = -26.0
 value = 50.0
 show_percentage = false
 
-[node name="DashMeter" type="ProgressBar" parent="."]
-unique_name_in_owner = true
-self_modulate = Color(0, 0.454902, 1, 1)
-offset_left = 34.0
-offset_top = -42.0
-offset_right = 46.0
-offset_bottom = 21.0
-value = 50.0
-fill_mode = 3
-show_percentage = false
-
 [node name="DashTimer" type="Timer" parent="."]
 wait_time = 0.8
 
-[node name="Rifle" parent="." instance=ExtResource("2_3eadt")]
+[node name="BodyPivot" type="Node2D" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="BodyPivot"]
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+
+[node name="Rifle" parent="BodyPivot" node_paths=PackedStringArray("reload_bar") instance=ExtResource("2_3eadt")]
+position = Vector2(6, 7)
+reload_bar = NodePath("../../ReloadBar")

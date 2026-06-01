@@ -1,29 +1,29 @@
 [gd_scene load_steps=4 format=3 uid="uid://m0w5g3sw28wi"]
 
 [ext_resource type="Script" uid="uid://cfext5q0peaig" path="res://weapons/rifle.gd" id="1_0p17f"]
-[ext_resource type="Texture2D" uid="uid://cipcyy1by6udi" path="res://weapons/rifle.png" id="1_80f5w"]
+[ext_resource type="Texture2D" uid="uid://cipcyy1by6udi" path="res://weapons/rifle.png" id="2_0p17f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r1bic"]
-size = Vector2(90, 28)
+size = Vector2(26, 8)
 
 [node name="Rifle" type="Area2D"]
+visible = false
 script = ExtResource("1_0p17f")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(91, -2)
 shape = SubResource("RectangleShape2D_r1bic")
 
 [node name="WeaponPivot" type="Marker2D" parent="."]
 
 [node name="Rifle" type="Sprite2D" parent="WeaponPivot"]
-unique_name_in_owner = true
-position = Vector2(92, -1)
-scale = Vector2(0.11255, 0.11255)
-texture = ExtResource("1_80f5w")
+position = Vector2(0, -4.76837e-07)
+scale = Vector2(0.0328687, 0.0328687)
+texture = ExtResource("2_0p17f")
 
 [node name="ShootingPoint" type="Marker2D" parent="WeaponPivot/Rifle"]
 unique_name_in_owner = true
-position = Vector2(399.823, -53.3097)
+position = Vector2(401.043, -58.5667)
+scale = Vector2(1.25556, 1.25556)
 
 [node name="ShootingSpeed" type="Timer" parent="."]
 unique_name_in_owner = true
