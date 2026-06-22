@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3 uid="uid://bfjkmtyli2tby"]
+
+[ext_resource type="Texture2D" uid="uid://6ktsl5pxqqy8" path="res://art/Farm Game Dungeon Cellar Tileset/Tilesets/Enemy2Proj.png" id="1_1budm"]
+[ext_resource type="Script" uid="uid://djho4xvesjqg2" path="res://projectiles/enemy_2_projectile.gd" id="1_ucnbo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ucnbo"]
+size = Vector2(12, 4)
+
+[sub_resource type="Gradient" id="Gradient_3rlwc"]
+offsets = PackedFloat32Array(0, 0.537572)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qonrg"]
+gradient = SubResource("Gradient_3rlwc")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="Enemy2Projectile" type="Area2D"]
+script = ExtResource("1_ucnbo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_ucnbo")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0, 0.759174, 0, 1)
+texture = SubResource("GradientTexture2D_qonrg")
+texture_scale = 0.5
+
+[node name="Enemy2Proj" type="Sprite2D" parent="."]
+position = Vector2(1.19209e-07, 2.84217e-14)
+rotation = -1.5708
+scale = Vector2(0.703642, 0.703642)
+texture = ExtResource("1_1budm")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

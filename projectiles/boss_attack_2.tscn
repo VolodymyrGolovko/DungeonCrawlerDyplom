@@ -1,22 +1,33 @@
-[gd_scene load_steps=3 format=3 uid="uid://3a00ecshhier"]
+[gd_scene load_steps=6 format=3 uid="uid://3a00ecshhier"]
 
 [ext_resource type="Script" uid="uid://b60ie7eiwmhbl" path="res://projectiles/boss_attack_2.gd" id="1_bw2v1"]
+[ext_resource type="Texture2D" uid="uid://n2ps2ojv4l4t" path="res://art/Farm Game Dungeon Cellar Tileset/Tilesets/BossAttack2.png" id="2_m1t1m"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pa42c"]
 radius = 5.0
 
+[sub_resource type="Gradient" id="Gradient_bw2v1"]
+offsets = PackedFloat32Array(0, 0.531792)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_m1t1m"]
+gradient = SubResource("Gradient_bw2v1")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="BossAttack2" type="Area2D"]
 script = ExtResource("1_bw2v1")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-offset_left = -5.0
-offset_top = -5.0
-offset_right = 5.0
-offset_bottom = 5.0
-color = Color(1, 0, 0, 1)
-metadata/_edit_use_anchors_ = true
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_pa42c")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.494118, 0.454902, 0, 0.733333)
+texture = SubResource("GradientTexture2D_m1t1m")
+texture_scale = 0.5
+
+[node name="BossAttack2" type="Sprite2D" parent="."]
+position = Vector2(1, 0)
+texture = ExtResource("2_m1t1m")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

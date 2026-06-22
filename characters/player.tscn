@@ -1,10 +1,21 @@
-[gd_scene load_steps=4 format=3 uid="uid://bb0tvnuel3glw"]
+[gd_scene load_steps=8 format=3 uid="uid://bb0tvnuel3glw"]
 
 [ext_resource type="Script" uid="uid://clo7k2bo2gggn" path="res://characters/player.gd" id="1_dnjla"]
 [ext_resource type="PackedScene" uid="uid://m0w5g3sw28wi" path="res://weapons/rifle.tscn" id="2_3eadt"]
+[ext_resource type="Texture2D" uid="uid://cv8l0x8e6djdd" path="res://art/Farm Game Dungeon Cellar Tileset/Tilesets/Playersprite.png" id="2_x0jl3"]
+[ext_resource type="Script" uid="uid://bstr58soiiyjb" path="res://characters/light.gd" id="3_tory2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_3eadt"]
-radius = 8.0
+radius = 6.0
+
+[sub_resource type="Gradient" id="Gradient_3eadt"]
+offsets = PackedFloat32Array(0, 0.693642)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tory2"]
+gradient = SubResource("Gradient_3eadt")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
 script = ExtResource("1_dnjla")
@@ -16,7 +27,7 @@ shape = SubResource("CircleShape2D_3eadt")
 position = Vector2(0, 1)
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(4, 4)
+zoom = Vector2(5, 5)
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 
@@ -34,12 +45,20 @@ wait_time = 0.8
 
 [node name="BodyPivot" type="Node2D" parent="."]
 
-[node name="ColorRect" type="ColorRect" parent="BodyPivot"]
-offset_left = -6.0
-offset_top = -6.0
-offset_right = 6.0
-offset_bottom = 6.0
+[node name="Playersprite" type="Sprite2D" parent="BodyPivot"]
+position = Vector2(6, 1)
+scale = Vector2(0.414063, 0.414063)
+texture = ExtResource("2_x0jl3")
+
+[node name="Light" type="PointLight2D" parent="BodyPivot"]
+position = Vector2(6, -10)
+color = Color(1, 0.608622, 0.251384, 1)
+range_layer_max = 1
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_tory2")
+texture_scale = 4.0
+script = ExtResource("3_tory2")
 
 [node name="Rifle" parent="BodyPivot" node_paths=PackedStringArray("reload_bar") instance=ExtResource("2_3eadt")]
-position = Vector2(6, 7)
+position = Vector2(6, 2)
 reload_bar = NodePath("../../ReloadBar")

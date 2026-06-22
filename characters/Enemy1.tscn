@@ -1,23 +1,26 @@
-[gd_scene load_steps=5 format=3 uid="uid://2j2smklkv30q"]
+[gd_scene load_steps=8 format=3 uid="uid://2j2smklkv30q"]
 
 [ext_resource type="Script" uid="uid://5arqce1mrbtg" path="res://characters/enemy_1.gd" id="1_imswg"]
 [ext_resource type="PackedScene" uid="uid://dql7x3t0kdyus" path="res://projectiles/Enemy1Projectile.tscn" id="2_eoifj"]
 [ext_resource type="PackedScene" uid="uid://vsdqh4ug111f" path="res://characters/portal.tscn" id="3_ai3hm"]
+[ext_resource type="Texture2D" uid="uid://be7xk0cy1rh5f" path="res://art/Farm Game Dungeon Cellar Tileset/Tilesets/Enemy 1.png" id="4_wir71"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_eoifj"]
-radius = 7.07107
+radius = 6.0
+
+[sub_resource type="Gradient" id="Gradient_ai3hm"]
+offsets = PackedFloat32Array(0, 0.66474)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wir71"]
+gradient = SubResource("Gradient_ai3hm")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
 
 [node name="Enemy1" type="CharacterBody2D" groups=["enemy"]]
 script = ExtResource("1_imswg")
 projectile_scene = ExtResource("2_eoifj")
 portal_scene = ExtResource("3_ai3hm")
-
-[node name="ColorRect" type="ColorRect" parent="."]
-offset_left = -6.0
-offset_top = -6.0
-offset_right = 6.0
-offset_bottom = 6.0
-color = Color(1, 0, 0, 1)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_eoifj")
@@ -29,5 +32,17 @@ autostart = true
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
 path_desired_distance = 25.0
 path_postprocessing = 1
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(1, 0.607843, 0.25098, 1)
+energy = 0.8
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_wir71")
+texture_scale = 2.5
+
+[node name="Enemy1" type="Sprite2D" parent="."]
+position = Vector2(2, 1)
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("4_wir71")
 
 [connection signal="timeout" from="ShootTimer" to="." method="_on_shoot_timer_timeout"]

@@ -30,7 +30,6 @@ func _ready():
 		shoot_timer.wait_time = randf_range(1.0, 2.5)
 		shoot_timer.start()
 		
-	# Хаотичний напрямок тепер змінюється трохи частіше
 	var erratic_timer = Timer.new()
 	erratic_timer.wait_time = 0.5
 	erratic_timer.autostart = true
@@ -51,13 +50,12 @@ func activate_room():
 		if e.has_method("is_player_in_my_room") and e.min_room_bound == min_room_bound:
 			e.is_aggroed = true
 
-# Вектор відштовхування від інших ворогів
 func get_separation_vector() -> Vector2:
 	var v = Vector2.ZERO
 	for neighbor in get_tree().get_nodes_in_group("enemy"):
 		if neighbor != self:
 			var d = global_position.distance_to(neighbor.global_position)
-			if d < 80: # Дистанція комфорту між ворогами
+			if d < 80:
 				v -= global_position.direction_to(neighbor.global_position)
 	return v.normalized()
 
@@ -66,7 +64,8 @@ func _physics_process(_delta):
 	if not is_aggroed and is_player_in_my_room(): activate_room()
 	if not is_aggroed: return
 
-	# Зупинка перед пострілом
+	look_at(target_player.global_position)
+
 	if shoot_timer and shoot_timer.time_left > 0 and shoot_timer.time_left <= 0.5:
 		velocity = Vector2.ZERO
 		move_and_slide()
@@ -76,7 +75,6 @@ func _physics_process(_delta):
 	var dir_to_path = global_position.direction_to(nav_agent.get_next_path_position())
 	var separation = get_separation_vector()
 	
-	# Формула хаосу: 40% йдемо до гравця, 70% хаотично блукаємо, 120% відштовхуємось від інших
 	var move_dir = (dir_to_path * 0.4 + erratic_direction * 0.7 + separation * 1.2).normalized()
 
 	velocity = move_dir * move_speed

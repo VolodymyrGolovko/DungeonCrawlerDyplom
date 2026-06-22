@@ -6,20 +6,31 @@ extends Area2D
 @export var reload_bar: ProgressBar
 
 @export var max_spread: float = 0.15 
-@export var base_damage: int = 10 # Базова шкода (потрібна для відсоткового збільшення)
+@export var base_damage: int = 10 
 
 const BULLET = preload("res://weapons/projectile_test.tscn")
 
 var can_shoot = true
 var reloading = false
+var shots_fired = 0 
 
 var ammo = 30
+var base_max_ammo = 30
 var max_ammo = 30
-var shots_fired = 0 # Лічильник для картки дробовика
+var base_fire_rate: float = 0.5 
 
 func _ready():
+	add_to_group("weapon") 
+	base_fire_rate = shooting_speed.wait_time
+	update_weapon_stats()
+	
 	if GameManager.hud != null:
 		GameManager.hud.update_ammo(ammo, max_ammo)
+
+func update_weapon_stats():
+	max_ammo = base_max_ammo + GameManager.player_bonus_max_ammo
+	if ammo > max_ammo: ammo = max_ammo
+	if GameManager.hud != null: GameManager.hud.update_ammo(ammo, max_ammo)
 
 func _physics_process(delta):
 	if Input.is_action_pressed("attack") and can_shoot:
@@ -38,56 +49,61 @@ func _physics_process(delta):
 func shoot():
 	if ammo > 0:
 		can_shoot = false
+		
+		var current_fire_rate = base_fire_rate * GameManager.player_fire_rate_multiplier
+		var p_health = GameManager.player_current_health
+		var p_max = GameManager.player_max_health
+		if GameManager.has_last_stand and p_health <= p_max * 0.25:
+			current_fire_rate *= 0.5 
+			
+		shooting_speed.wait_time = current_fire_rate
 		shooting_speed.start()
 		
-		# --- ЛОГІКА КАРТКИ: ПЕРЕГРІВ (Шквал куль) ---
 		shots_fired += 1
 		if GameManager.has_shotgun_10 and shots_fired % 10 == 0:
 			fire_shotgun_blast()
-			return # Зупиняємо звичайний постріл, патрони зберігаються
+			return 
 		
 		var new_bullet = BULLET.instantiate()
 		new_bullet.global_position = %ShootingPoint.global_position
 		
-		var spread = randf_range(-max_spread, max_spread) 
+		var actual_spread = max_spread * GameManager.player_spread_multiplier
+		var spread = randf_range(-actual_spread, actual_spread) 
 		new_bullet.global_rotation = %ShootingPoint.global_rotation + spread
 		
-		# --- ЛОГІКА КАРТОК: Збільшення шкоди та Рикошет ---
+		var total_multiplier = GameManager.player_damage_multiplier + GameManager.snowball_damage_bonus
+		
 		if "character_damage" in new_bullet:
-			new_bullet.character_damage = int(base_damage * GameManager.player_damage_multiplier)
+			new_bullet.character_damage = int(base_damage * total_multiplier)
 			
 		if GameManager.player_projectiles_bounce:
 			new_bullet.can_bounce = true
-			new_bullet.bounces = 2
 			new_bullet.is_breakable = false
-		# --------------------------------------------------
+			
+		if GameManager.has_static_discharge:
+			new_bullet.can_pierce = true
 		
 		get_tree().current_scene.add_child(new_bullet) 
-		
 		ammo -= 1
-		
-		if GameManager.hud != null:
-			GameManager.hud.update_ammo(ammo, max_ammo)
-			
-		if ammo == 0:
-			reload()
+		if GameManager.hud != null: GameManager.hud.update_ammo(ammo, max_ammo)
+		if ammo == 0: reload()
 
 func fire_shotgun_blast():
-	# Випускаємо 5 куль віялом
+	var total_multiplier = GameManager.player_damage_multiplier + GameManager.snowball_damage_bonus
 	for i in range(5):
 		var p = BULLET.instantiate()
 		p.global_position = %ShootingPoint.global_position
-		# Розкид 5 куль з кутом від -30 до +30 градусів
 		p.global_rotation = %ShootingPoint.global_rotation + deg_to_rad(-30 + i * 15)
 		
-		# Застосовуємо мультиплікатори та рикошет до дробовика
 		if "character_damage" in p:
-			p.character_damage = int((base_damage * 1.5) * GameManager.player_damage_multiplier)
+			p.character_damage = int((base_damage * 1.5) * total_multiplier)
 			
 		if GameManager.player_projectiles_bounce:
 			p.can_bounce = true
-			p.bounces = 2
 			p.is_breakable = false
+			
+		if GameManager.has_static_discharge:
+			p.can_pierce = true
 			
 		get_tree().current_scene.add_child(p)
 
@@ -97,14 +113,11 @@ func reload():
 	shooting_speed.stop()
 	reload_timer.start()
 
-func _on_shooting_speed_timeout() -> void:
-	can_shoot = true
+func _on_shooting_speed_timeout() -> void: can_shoot = true
 
 func _on_reload_timer_timeout() -> void:
 	reload_timer.stop()
 	ammo = max_ammo
 	reloading = false
 	can_shoot = true
-	
-	if GameManager.hud != null:
-		GameManager.hud.update_ammo(ammo, max_ammo)
+	if GameManager.hud != null: GameManager.hud.update_ammo(ammo, max_ammo)

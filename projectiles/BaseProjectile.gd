@@ -1,11 +1,9 @@
 extends Area2D
-
 class_name BaseProjectile
 
-# Properties
 @export var can_collide_allied: bool
 @export var can_collide_hostile: bool
-@export var is_grounded: bool #false = is aerial
+@export var is_grounded: bool
 @export var is_breakable: bool
 @export var can_bounce: bool
 @export var can_pierce: bool
@@ -20,55 +18,57 @@ class_name BaseProjectile
 @export var SPEED: int = 0
 @export var RANGE: int = 0
 
-# Функція, яка відповідає ЗА РУХ (виконується кожен кадр)
 func _physics_process(delta):
 	var direction = Vector2.RIGHT.rotated(rotation)
+	var step_distance = SPEED * delta
+
+	var space_state = get_world_2d().direct_space_state
+	var query = PhysicsRayQueryParameters2D.create(global_position, global_position + direction * step_distance * 1.5)
+	query.collision_mask = collision_mask
+	query.exclude = [get_rid()]
+
+	var result = space_state.intersect_ray(query)
+
+	if result:
+		if result.collider is TileMapLayer or result.collider is TileMap or result.collider is StaticBody2D:
+			if can_bounce and bounces > 0:
+				global_position = result.position
+				execute_ricochet(result.normal)
+				global_position += Vector2.RIGHT.rotated(rotation) * 2.0
+				return
+			else:
+				global_position = result.position 
+				destroy()
+				return
+
+	global_position += direction * step_distance
+	travelled_distance += step_distance
 	
-	# Рухаємо кулю
-	global_position += direction * SPEED * delta
-	travelled_distance += SPEED * delta
-	
-	# Якщо пролетіла занадто далеко - знищуємо
 	if travelled_distance > RANGE:
 		destroy()
 
-# Функція, яка відповідає ТІЛЬКИ ЗА ЗІТКНЕННЯ (виконується при ударі)
 func _on_body_entered(body: Node2D):
-	# 1. Врізалися у стіну (TileMapLayer)
-	if body is TileMapLayer:
-		obstacle_collision_reaction()
-		return
-	
-	# 2. Якщо врізалися в персонажа (Гравця або Ворога)
 	if body is CharacterBody2D and body.has_method("projectile_collision_reaction"):
-	
-		# Якщо це ворожа куля і вона влучила в гравця
 		if body is Player and can_collide_allied:
 			body.projectile_collision_reaction(self)
-	   
-		# Якщо це твоя куля і вона влучила у ворога (перевіряємо по групі "enemy")
 		elif body.is_in_group("enemy") and can_collide_hostile:
 			body.projectile_collision_reaction(self)
 
-func obstacle_collision_reaction():
-	if can_bounce and (bounces > 0):
-		bounces -= 1
-		bounce()
-	else:
-		destroy()
+func execute_ricochet(normal: Vector2):
+	bounces -= 1
+	
+	if not is_enemy_projectile and GameManager.has_ricochet_fury:
+		character_damage = int(character_damage * 1.2)
+		
+	var current_dir = Vector2.RIGHT.rotated(rotation)
+	var reflected_dir = current_dir.bounce(normal)
+	rotation = reflected_dir.angle()
 
 func character_collision_reaction():
-	if can_pierce and (pierces > 0):
+	if can_pierce and pierces > 0:
 		pierces -= 1
-		pierce()
 	else:
 		destroy()
-
-func pierce(): 
-	pass
-
-func bounce(): 
-	pass
 
 func destroy():
 	queue_free()

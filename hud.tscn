@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://cefrcka4lf5sk"]
+[gd_scene load_steps=9 format=3 uid="uid://cefrcka4lf5sk"]
 
 [ext_resource type="Script" uid="uid://ces4omk2unr3y" path="res://hud.gd" id="1_37p78"]
+[ext_resource type="Script" uid="uid://bchjrsad3rbbk" path="res://minimap.gd" id="2_64ctp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_64ctp"]
 bg_color = Color(0.95185, 0, 0.128547, 1)
@@ -32,6 +33,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="DamageOverlay" type="ColorRect" parent="MainControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.416754, 2.25011e-06, 7.94157e-07, 1)
+
+[node name="Minimap" type="Control" parent="MainControl"]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 1
+anchors_preset = 0
+offset_left = 37.0
+offset_top = 79.0
+offset_right = 237.0
+offset_bottom = 279.0
+script = ExtResource("2_64ctp")
+
 [node name="HealthBar" type="ProgressBar" parent="MainControl"]
 layout_mode = 1
 offset_left = 20.0
@@ -41,6 +62,14 @@ offset_bottom = 60.0
 theme_override_styles/fill = SubResource("StyleBoxFlat_64ctp")
 max_value = 500.0
 value = 500.0
+show_percentage = false
+
+[node name="HealthText" type="Label" parent="MainControl/HealthBar"]
+layout_mode = 0
+offset_right = 228.0
+offset_bottom = 39.0
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="AmmoLabel" type="Label" parent="MainControl"]
 layout_mode = 1
@@ -78,7 +107,7 @@ show_percentage = false
 layout_mode = 0
 offset_right = 80.0
 offset_bottom = 80.0
-text = "Space"
+text = "Dash"
 label_settings = SubResource("LabelSettings_640wx")
 horizontal_alignment = 1
 vertical_alignment = 1

@@ -1,17 +1,12 @@
 extends CanvasLayer
 
-# ==========================================
-# ЕЛЕМЕНТИ БАЗОВОГО ІНТЕРФЕЙСУ
-# ==========================================
 @onready var health_bar = $MainControl/HealthBar
 @onready var ammo_label = $MainControl/AmmoLabel
 @onready var dash_meter = $MainControl/DashMeter
 @onready var upgrades_container = $MainControl/UpgradesContainer
 @onready var xp_bar = $MainControl/XPBar 
+@onready var damage_overlay = $MainControl/DamageOverlay
 
-# ==========================================
-# МЕНЮ ПРОКАЧКИ (LEVEL UP)
-# ==========================================
 @onready var level_up_overlay = $MainControl/LevelUpOverlay
 @onready var card_buttons = [
 	$MainControl/LevelUpOverlay/HBoxContainer/Card1,
@@ -20,9 +15,6 @@ extends CanvasLayer
 ]
 var current_card_options: Array = []
 
-# ==========================================
-# МЕНЮ ПАУЗИ ТА ЗАКІНЧЕННЯ ГРИ
-# ==========================================
 @onready var pause_overlay = $MainControl/PauseOverlay
 @onready var resume_button = $MainControl/PauseOverlay/VBoxContainer/ResumeButton
 @onready var quit_button = $MainControl/PauseOverlay/VBoxContainer/QuitButton
@@ -36,41 +28,58 @@ var current_card_options: Array = []
 func _ready():
 	GameManager.hud = self
 	
-	# Скидаємо видимість вікон при старті
 	if dash_meter: dash_meter.value = 0
 	if level_up_overlay: level_up_overlay.visible = false
 	if pause_overlay: pause_overlay.visible = false
 	if game_over_overlay: game_over_overlay.visible = false
+	if damage_overlay: damage_overlay.color.a = 0 
 	
-	# Підключення кнопок карток
 	for i in range(card_buttons.size()):
 		if card_buttons[i]:
 			card_buttons[i].pressed.connect(_on_card_button_pressed.bind(i))
 			
-	# Підключення кнопок меню (перевіряємо, чи існують вони в дереві, щоб не було помилок)
 	if resume_button: resume_button.pressed.connect(_on_resume_pressed)
 	if quit_button: quit_button.pressed.connect(_on_quit_pressed)
 	if restart_button: restart_button.pressed.connect(_on_restart_pressed)
 	if game_over_quit_button: game_over_quit_button.pressed.connect(_on_quit_pressed)
 		
-	# ==========================================
-	# СИНХРОНІЗАЦІЯ ДАНИХ ПРИ ПЕРЕХОДІ НА НОВИЙ РІВЕНЬ
-	# ==========================================
-	# Відновлюємо смужку досвіду
+	update_health(GameManager.player_current_health, GameManager.player_max_health)
 	update_xp(GameManager.current_xp, GameManager.xp_to_next_level, GameManager.player_level)
 	
-	# Відновлюємо список уже куплених карток
 	for card_name in GameManager.acquired_cards_names:
 		add_card_display(card_name)
-
-# ==========================================
-# БАЗОВИЙ ІНТЕРФЕЙС
-# ==========================================
 
 func update_health(current: int, max_health: int):
 	if health_bar:
 		health_bar.max_value = max_health
 		health_bar.value = current
+		
+		var hp_text = health_bar.get_node_or_null("HealthText")
+		if hp_text:
+			hp_text.text = str(current) + " / " + str(max_health)
+	
+	update_health_overlay(current, max_health)
+
+func update_health_overlay(current: int, max_health: int):
+	if not damage_overlay: return
+	
+	var health_percent = float(current) / float(max_health)
+	var target_alpha = 0.0
+	
+	if health_percent < 0.25 and health_percent > 0:
+		target_alpha = (0.25 - health_percent) * 1.5
+		target_alpha = clamp(target_alpha, 0.15, 0.45)
+		
+	create_tween().tween_property(damage_overlay, "color:a", target_alpha, 0.4).set_trans(Tween.TRANS_SINE)
+
+func trigger_damage_shake(camera: Camera2D):
+	if not camera: return
+	
+	var tween = create_tween()
+	for i in range(4):
+		var random_offset = Vector2(randf_range(-8, 8), randf_range(-8, 8))
+		tween.tween_property(camera, "offset", random_offset, 0.04)
+	tween.tween_property(camera, "offset", Vector2.ZERO, 0.04)
 
 func update_ammo(current: int, max_ammo: int):
 	if ammo_label:
@@ -79,11 +88,7 @@ func update_ammo(current: int, max_ammo: int):
 func update_dash(value: float, max_value: float):
 	if dash_meter:
 		dash_meter.max_value = max_value
-		dash_meter.value = value 
-
-# ==========================================
-# ДОСВІД ТА ВІДОБРАЖЕННЯ КАРТОК
-# ==========================================
+		dash_meter.value = value
 
 func update_xp(current: int, max_xp: int, level: int):
 	if xp_bar:
@@ -95,19 +100,11 @@ func add_card_display(card_name: String):
 	
 	var label = Label.new()
 	label.text = "[" + card_name + "]"
-	
 	label.add_theme_color_override("font_color", Color(1.0, 0.84, 0.0)) 
 	label.add_theme_font_size_override("font_size", 14)
-	
 	upgrades_container.add_child(label)
 
-# ==========================================
-# ЛОГІКА ПАУЗИ
-# ==========================================
-
 func _on_pause_button_pressed():
-	# Спочатку перевіряємо, чи level_up_overlay взагалі існує (не null), 
-	# і тільки якщо існує — дивимося, чи він видимий. Це вбереже від вилітання!
 	if level_up_overlay and level_up_overlay.visible: return 
 	
 	var is_paused = not get_tree().paused
@@ -121,12 +118,8 @@ func _on_resume_pressed():
 	if pause_overlay: pause_overlay.visible = false
 
 func _on_quit_pressed():
-	get_tree().paused = false # Обов'язково знімаємо паузу перед переходом
+	get_tree().paused = false 
 	get_tree().change_scene_to_file("res://main_menu.tscn")
-
-# ==========================================
-# МЕНЮ ПРОКАЧКИ (LEVEL UP)
-# ==========================================
 
 func show_level_up_menu():
 	get_tree().paused = true
@@ -153,14 +146,10 @@ func _on_card_button_pressed(index: int):
 	if level_up_overlay: level_up_overlay.visible = false
 	get_tree().paused = false
 
-# ==========================================
-# ЕКРАН ЗАКІНЧЕННЯ ГРИ (GAME OVER / ПЕРЕМОГА)
-# ==========================================
-
 func show_game_over(is_victory: bool = false):
 	get_tree().paused = true
 	if game_over_overlay: game_over_overlay.visible = true
-	if pause_overlay: pause_overlay.visible = false # Приховуємо паузу, якщо вона була відкрита
+	if pause_overlay: pause_overlay.visible = false 
 	
 	if is_victory:
 		if game_over_title: 

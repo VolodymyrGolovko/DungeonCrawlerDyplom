@@ -65,13 +65,12 @@ func activate_room():
 		if e.has_method("is_player_in_my_room") and e.min_room_bound == min_room_bound:
 			e.is_aggroed = true
 
-# Вектор відштовхування
 func get_separation_vector() -> Vector2:
 	var v = Vector2.ZERO
 	for neighbor in get_tree().get_nodes_in_group("enemy"):
 		if neighbor != self:
 			var d = global_position.distance_to(neighbor.global_position)
-			if d < 100: # Дробовики трохи більші, тримають ширшу дистанцію
+			if d < 100:
 				v -= global_position.direction_to(neighbor.global_position)
 	return v.normalized()
 
@@ -80,6 +79,8 @@ func _physics_process(_delta):
 	if not is_aggroed and is_player_in_my_room(): activate_room()
 	if not is_aggroed: return
 
+	look_at(target_player.global_position)
+	
 	if is_resting:
 		velocity = Vector2.ZERO
 		move_and_slide()
@@ -89,10 +90,8 @@ func _physics_process(_delta):
 	var dir_to_path = global_position.direction_to(nav_agent.get_next_path_position())
 	var separation = get_separation_vector()
 	
-	# Створюємо вектор стрейфу (перпендикулярно до шляху)
 	var strafe_vector = dir_to_path.rotated(PI/2 * strafe_dir)
 	
-	# Формула: 70% йдемо до гравця, 60% йдемо вбік (стрейф), 120% відштовхуємось
 	var move_dir = (dir_to_path * 0.7 + strafe_vector * 0.6 + separation * 1.2).normalized()
 		
 	velocity = move_dir * move_speed

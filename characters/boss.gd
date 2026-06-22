@@ -8,10 +8,10 @@ enum State { IDLE, RING, MACHINE_GUN, PRECISION, REST }
 @export var base_damage: int = 25
 
 @export_group("Scenes")
-@export var boss_attack1: PackedScene # Кільцева атака
-@export var boss_attack2: PackedScene # Кулемет
-@export var boss_attack3: PackedScene # Прицільний відскок
-@export var sniper_scene: PackedScene # Снайпери для фази 2
+@export var boss_attack1: PackedScene
+@export var boss_attack2: PackedScene
+@export var boss_attack3: PackedScene 
+@export var sniper_scene: PackedScene 
 
 var target_player: Player = null
 var current_state = State.IDLE
@@ -28,7 +28,6 @@ func _ready():
 	var players = get_tree().get_nodes_in_group("player")
 	if players.size() > 0: target_player = players[0]
 	
-	# Невелике скалювання боса, якщо гравець дійде до нього ще раз (наприклад, на New Game+)
 	var diff_multiplier = 1.0 + (GameManager.current_stage - 1) * 0.2
 	max_health = int(round(max_health * diff_multiplier))
 	current_health = max_health
@@ -37,8 +36,6 @@ func _ready():
 	attack_timer.timeout.connect(_on_attack_timer_timeout)
 	start_cycle()
 
-func _physics_process(delta):
-	move_and_slide()
 	
 func projectile_collision_reaction(obj):
 	take_damage(obj.character_damage)
@@ -107,13 +104,17 @@ func enter_rest():
 # --- САМІ АТАКИ (BULLET HELL) ---
 
 func attack_ring():
-	var count = 2 if phase_two else 1 # На 2-й фазі випускає 2 кільця підряд
+	var count = 3 if phase_two else 1
+	var num_projectiles = 60 
+	
 	for r in range(count):
-		for i in range(24):
+		for i in range(num_projectiles):
 			if boss_attack1 == null: continue
 			var p = boss_attack1.instantiate()
 			p.global_position = global_position
-			p.rotation = i * (PI / 12)
+			
+			# НОВЕ: TAU - це повне коло (360 градусів у радіанах). Ділимо на кількість куль.
+			p.rotation = i * (TAU / num_projectiles) 
 			
 			if "character_damage" in p: p.character_damage = base_damage
 			get_parent().add_child(p)
@@ -133,6 +134,12 @@ func attack_machine_gun():
 		
 		# Кулемет б'є слабше, але часто
 		if "character_damage" in p: p.character_damage = int(base_damage * 0.6) 
+		
+		# --- НОВЕ: Відскок для кулемета ТІЛЬКИ у другій фазі ---
+		if phase_two:
+			p.can_bounce = true
+			p.bounces = 1 # Відскакує лише один раз
+			
 		get_parent().add_child(p)
 		
 		await get_tree().create_timer(0.1).timeout

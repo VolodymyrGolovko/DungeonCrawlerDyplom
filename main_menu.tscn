@@ -1,8 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://d3jsnwqopqu0r"]
+[gd_scene load_steps=5 format=3 uid="uid://d3jsnwqopqu0r"]
 
 [ext_resource type="Script" uid="uid://drrik8mtp482e" path="res://main_menu.gd" id="1_06t4h"]
+[ext_resource type="VideoStream" uid="uid://cf1hbgtlqpjmk" path="res://art/MainMenu(1).ogv" id="2_7vrkn"]
+
+[sub_resource type="SystemFont" id="SystemFont_7vrkn"]
+font_names = PackedStringArray("Bell MT")
 
 [sub_resource type="LabelSettings" id="LabelSettings_rhts7"]
+font = SubResource("SystemFont_7vrkn")
 font_size = 64
 
 [node name="MainMenu" type="Control"]
@@ -23,6 +28,24 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1438.0
+offset_top = -1156.0
+offset_right = -410.0
+offset_bottom = -332.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(1.4, 1.4)
+stream = ExtResource("2_7vrkn")
+autoplay = true
+loop = true
+
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 9
@@ -38,7 +61,7 @@ theme_override_constants/separation = 20
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
-text = "Yet Another Rogue-like"
+text = "A Step into the Dark"
 label_settings = SubResource("LabelSettings_rhts7")
 horizontal_alignment = 1
 vertical_alignment = 1

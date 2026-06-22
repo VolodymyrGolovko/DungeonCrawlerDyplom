@@ -7,7 +7,8 @@ func _ready():
 	is_grounded = false
 	is_breakable = true
 	can_bounce = true
-	can_pierce = false
+	bounces = 4
+	is_enemy_projectile = true
 	
 	character_damage = 45
 	obstacle_damage = 1

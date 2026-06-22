@@ -55,6 +55,9 @@ func generate_level():
 	if front_layer: front_layer.clear()
 	rooms.clear()
 	
+	GameManager.minimap_rooms.clear()
+	GameManager.minimap_corridors.clear()
+	
 	for x in range(map_width):
 		for y in range(map_height):
 			bg_layer.set_cell(Vector2i(x, y), SRC, VOID)
@@ -187,6 +190,41 @@ func generate_level():
 			var real_pos = bg_layer.to_global(bg_layer.map_to_local(spawn_tile))
 			player.call_deferred("set_global_position", real_pos)
 		
+		var tile_size = bg_layer.tile_set.tile_size if bg_layer.tile_set != null else Vector2i(24, 24)
+		
+		var master_rect: Rect2 = Rect2()
+		var is_first_rect = true
+
+		for c_rect in GameManager.minimap_corridors:
+			if is_first_rect:
+				master_rect = c_rect
+				is_first_rect = false
+			else:
+				master_rect = master_rect.merge(c_rect)
+
+		for room_data in rooms:
+			var global_rects = []
+			for rect in room_data.rects:
+				var center_top_left = bg_layer.to_global(bg_layer.map_to_local(rect.position))
+				var top_left = center_top_left - Vector2(tile_size) / 2.0
+				var real_size = Vector2(rect.size) * Vector2(tile_size)
+				
+				var r2 = Rect2(top_left, real_size)
+				global_rects.append(r2) 
+				
+				if is_first_rect:
+					master_rect = r2
+					is_first_rect = false
+				else:
+					master_rect = master_rect.merge(r2)
+			
+			GameManager.register_dungeon_room(global_rects)
+			
+		GameManager.dungeon_bounds = master_rect.grow(tile_size.x * 2.0)
+		
+		if GameManager.minimap_rooms.size() > 0:
+			GameManager.minimap_rooms[0]["cleared"] = true
+		
 		if GameManager.current_stage == GameManager.max_stages:
 			spawn_boss()
 		else:
@@ -262,6 +300,9 @@ func carve_corridor(start: Vector2i, end: Vector2i):
 		while y != end.y:
 			carve_thick_point(Vector2i(x, y))
 			y += sign(end.y - y)
+			
+		_register_corridor_for_minimap(start, Vector2i(end.x, start.y))
+		_register_corridor_for_minimap(Vector2i(end.x, start.y), end)
 	else:
 		while y != end.y:
 			carve_thick_point(Vector2i(x, y))
@@ -270,7 +311,24 @@ func carve_corridor(start: Vector2i, end: Vector2i):
 			carve_thick_point(Vector2i(x, y))
 			x += sign(end.x - x) 
 			
+		_register_corridor_for_minimap(start, Vector2i(start.x, end.y))
+		_register_corridor_for_minimap(Vector2i(start.x, end.y), end)
+			
 	carve_thick_point(end)
+
+func _register_corridor_for_minimap(p1: Vector2i, p2: Vector2i):
+	var min_x = min(p1.x, p2.x) - corridor_radius
+	var min_y = min(p1.y, p2.y) - corridor_radius
+	var w = abs(p1.x - p2.x) + corridor_radius * 2 + 1
+	var h = abs(p1.y - p2.y) + corridor_radius * 2 + 1
+	var rect = Rect2i(min_x, min_y, w, h)
+
+	var tile_size = bg_layer.tile_set.tile_size if bg_layer.tile_set != null else Vector2i(24, 24)
+	var center_top_left = bg_layer.to_global(bg_layer.map_to_local(rect.position))
+	var top_left = center_top_left - Vector2(tile_size) / 2.0
+	var real_size = Vector2(rect.size) * Vector2(tile_size)
+
+	GameManager.minimap_corridors.append(Rect2(top_left, real_size))
 
 func carve_thick_point(point: Vector2i):
 	for dx in range(-corridor_radius, corridor_radius + 1):
@@ -295,10 +353,14 @@ func build_walls_and_corners():
 			
 			if f_s and f_e: 
 				bg_layer.set_cell(pos, SRC, INNER_TL_WALL)
-				if front_layer: front_layer.set_cell(pos + Vector2i(0, -1), SRC, INNER_TL)
+				bg_layer.set_cell(pos + Vector2i(0, -1), SRC, INNER_TL)
+				if front_layer: front_layer.erase_cell(pos + Vector2i(0, -1)) 
+				
 			elif f_s and f_w: 
 				bg_layer.set_cell(pos, SRC, INNER_TR_WALL)
-				if front_layer: front_layer.set_cell(pos + Vector2i(0, -1), SRC, INNER_TR)
+				bg_layer.set_cell(pos + Vector2i(0, -1), SRC, INNER_TR)
+				if front_layer: front_layer.erase_cell(pos + Vector2i(0, -1))
+				
 			elif f_n and f_e: 
 				bg_layer.set_cell(pos, SRC, INNER_BL)
 			elif f_n and f_w: 
@@ -313,6 +375,7 @@ func build_walls_and_corners():
 				if front_layer: front_layer.set_cell(pos + Vector2i(0, -1), SRC, WALL_TOP_EDGE)
 				
 			elif f_n: bg_layer.set_cell(pos, SRC, WALL_BOT)
+			
 			elif f_w: bg_layer.set_cell(pos, SRC, WALL_RIGHT)
 			elif f_e: bg_layer.set_cell(pos, SRC, WALL_LEFT)
 			
